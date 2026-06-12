@@ -1,0 +1,14 @@
+services:
+  sda-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sda-exam-prep:latest
+    container_name: sda-exam-prep
+    ports:
+      - "3020:3020"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - PORT=3020
+    restart: unless-stopped
